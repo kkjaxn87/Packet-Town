@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Packet Town</title>
+<meta name="claude:search" content="Packet Town is a game that teaches CompTIA Network+ (N10-009) from absolute beginner to exam ready. A sunset street of eleven buildings holds short lessons and quizzes, beside a subnetting gym, a port-number sprint, a simulated Linux terminal with broken networks to fix, a practice exam and a review of missed questions. Also known as a networking study game, quiz app or flashcard trainer.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700&family=Nunito:wght@400;600;800&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff6ef,#21102b);--card:light-dark(#fff,#331a40);--ink:light-dark(#2b1233,#fdeee6);--soft:light-dark(#6b4c70,#d3b5cf);--line:light-dark(#e9cfc6,#573465);--plum:#4a1f57;--coral:#ff7f61;--aqua:light-dark(#007f78,#45d9cc);--good:light-dark(#d9f5ef,#0e4a48);--bad:light-dark(#ffe0d9,#6a2433)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Baloo 2",Nunito,sans-serif;line-height:1.1;margin:0}
+h2{font-size:32px}h3{font-size:22px}p{margin:10px 0;max-width:66ch}
+.w{max-width:1000px;margin:auto;padding-inline:max(4vw,16px)}
+button{font:800 16px/1.25 Nunito,system-ui,sans-serif;color:var(--ink);background:var(--card);border:2px solid var(--line);border-radius:14px;padding:11px 18px;min-height:44px;cursor:pointer}
+button:hover{border-color:var(--aqua)}button:focus-visible,input:focus-visible{outline:3px solid var(--aqua);outline-offset:2px}
+button:disabled{cursor:default;opacity:1}
+.go{background:var(--plum);color:#fff;border-color:var(--plum)}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.scroll{overflow-x:auto}code{font-family:ui-monospace,Menlo,monospace;font-size:.92em;overflow-wrap:anywhere}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+
+<style>
+#sky{background:linear-gradient(#ff7f61,#ffb48a 75%);color:#2b1233;position:relative;overflow:hidden}
+:root[data-theme=dark] #sky{background:linear-gradient(#5b2163,#c9546a 80%);color:#fff}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) #sky{background:linear-gradient(#5b2163,#c9546a 80%);color:#fff}}
+#sky .w{position:relative;padding-top:22px}
+#sun{position:absolute;right:9%;top:26px;width:130px;height:130px;border-radius:50%;background:#ffe3b8;opacity:.75}
+@media(max-width:560px){#sun{width:64px;height:64px;top:14px;right:16px}}
+h1{font-size:clamp(34px,6vw,50px)}
+#sky p{margin:4px 0 0;font-weight:600}
+#street{display:flex;align-items:flex-end;gap:6px;padding:26px max(4vw,16px) 0;scroll-snap-type:x proximity;position:relative}
+#street button{flex:1 0 92px;background:none;border:0;border-radius:10px;padding:0 0 8px;color:#fff;font-size:14px;scroll-snap-align:center;display:flex;flex-direction:column;align-items:center;justify-content:flex-end}
+#street svg{width:92px;display:block}
+#street span{background:#2b1233;border-radius:0 0 8px 8px;padding:6px 4px;width:100%;min-height:62px;display:block}
+#street b{display:block;color:#ffcf9e;letter-spacing:2px;font-size:15px}
+#road{background:#2b1233;height:14px;margin-top:-8px;border-bottom:3px dashed #ffb48a}
+#bob{animation:bob 1.4s ease-in-out infinite alternate}@keyframes bob{to{transform:translateY(-5px)}}
+</style>
+<header id="sky"><div id="sun"></div>
+<div class="w"><h1>Packet Town</h1><p>Learn Network+ one building at a time.</p><p id="stat"></p></div>
+<div id="street" class="scroll" aria-label="Levels"></div><div id="road"></div></header>
+
+<style>
+#tabs{display:flex;flex-wrap:wrap;gap:8px;padding-block:14px}#tabs button{flex:none}
+#tabs button[aria-current=true]{background:var(--plum);color:#fff;border-color:var(--plum)}
+#main{padding-bottom:60px;min-height:460px}
+.card{background:var(--card);border:2px solid var(--line);border-radius:22px;padding:clamp(18px,3.5vw,34px)}
+.tag{color:var(--soft);font-weight:800;font-size:15px;margin:0 0 6px}
+.dots{display:flex;gap:6px;margin-bottom:18px}.dots i{flex:1;height:8px;border-radius:9px;background:var(--line)}.dots i.on{background:var(--coral)}
+.card li{margin:8px 0;padding-left:4px;max-width:64ch}.card ol{padding-left:26px}
+.exam{background:light-dark(#ffe9dc,#4a2654);border-radius:14px;padding:12px 16px;margin:18px 0}
+.opts{display:grid;gap:10px;margin:18px 0}.opts button{text-align:left;font-weight:600}
+.opts .y{background:var(--good);border-color:var(--aqua)}.opts .n{background:var(--bad);border-color:var(--coral)}
+.why{border-radius:14px;padding:12px 16px;margin:0 0 16px}.why.y{background:var(--good)}.why.n{background:var(--bad)}
+.q{font-size:21px;font-weight:800;line-height:1.35}
+#term{background:#1a0d20;color:#ffe9dc;border-radius:14px;padding:14px;font:15px/1.5 ui-monospace,Menlo,monospace;margin:14px 0}
+#out{white-space:pre-wrap;overflow-wrap:anywhere;height:260px;overflow-y:auto}
+#term form{display:flex;gap:8px;align-items:center}#cmd{flex:1;background:none;border:0;border-bottom:2px solid #6b4c70;color:#fff;font:16px ui-monospace,Menlo,monospace;min-height:44px;outline-offset:4px}
+#term form button{background:#ff7f61;color:#2b1233;border:0}
+.bar{display:flex;height:44px;border-radius:10px;overflow:hidden;gap:2px;margin:12px 0 4px}.bar i{flex:1;background:var(--line)}.bar i.on{background:var(--coral)}
+.pick button[aria-pressed=true]{border-color:var(--aqua);background:var(--good)}
+footer{color:var(--soft);font-size:15px;padding-bottom:40px}
+</style>
+<nav class="w"><div id="tabs"></div></nav>
+<main id="main" class="w"></main>
+<footer class="w"><p>Built around the CompTIA Network+ N10-009 topics. Practice questions are original, not real exam questions. This is not a CompTIA product.</p><p id="sync"></p><div class="row" id="rs"><button id="reset">Start over</button></div></footer>
+
+<script>
+{
+// ---------- lessons: n name, t tier, d exam domain, c cards [title, text, steps, exam tip], q [question, right, wrong, wrong, wrong, why]
+const L=[
+{id:'net',n:'First street',t:'Beginner',d:0,c:[
+['A network is a neighborhood','Two or more devices that can talk to each other make a network. Each device is a house. Cables and Wi-Fi are the roads.',['A <b>host</b> is any device with an address: laptop, phone, printer.','A <b>LAN</b> is your own neighborhood: one home, office or building.','A <b>WAN</b> joins neighborhoods that are far apart. The internet is the biggest one.'],'LAN = local. WAN = wide area.'],
+['Switch and router','These two boxes do different jobs.',['A <b>switch</b> connects houses on the <b>same</b> street.','A <b>router</b> is the intersection that joins <b>different</b> streets.','Your home "router" is usually a router, a switch and a Wi-Fi access point in one box.'],'Same network: switch. Different network: router.'],
+['Messages travel as packets','Big messages are cut into small envelopes called packets.',['Each packet carries a <b>from</b> address and a <b>to</b> address.','Packets can take different roads.','The receiver puts them back in order.'],'A router reads the "to" IP address to decide where a packet goes next.'],
+['Ping: are you there?','<code>ping</code> calls out to another device and waits for an answer.',['Type <code>ping 10.0.1.1</code>.','<b>0% packet loss</b> means every call was answered.','<b>100% packet loss</b> means no answers came back.'],'Ping uses a protocol called ICMP. Some devices block it, so no reply does not always mean the device is off.']],
+q:[['Which device joins two different networks?','Router','Switch','Patch panel','Network printer','A router is the intersection between streets. A switch only connects houses on one street.'],
+['Your office computers all sit in one building on one network. What is that called?','LAN','WAN','VPN','ISP','LAN means local area network.'],
+['What are messages cut into before they cross a network?','Packets','Pixels','Domains','Racks','Data travels in packets, each with a from and to address.'],
+['You ping a printer and see 0% packet loss. What does that mean?','It answered every ping','It never answered','It is out of paper','It lost its address','0% lost means every call came back.'],
+['Which protocol does ping use?','ICMP','SMTP','DHCP','HTTP','ICMP carries test and error messages such as echo request and echo reply.'],
+['Which device connects many computers inside the same network?','Switch','Router','Modem','Firewall','A switch passes traffic between devices on the same street.']]},
+
+{id:'addr',n:'Address office',t:'Beginner',d:0,c:[
+['IP address: street and house','In <code>10.0.1.10/24</code>, the first part is the street and the last part is the house.',['<code>/24</code> means the first three numbers are the street: <code>10.0.1</code>','The last number is the house: <code>10</code>','<code>10.0.1.55</code> is on the same street. <code>10.0.2.55</code> is not.'],'/24 is the same as the mask 255.255.255.0.'],
+['MAC address: the serial number','A MAC address is assigned to the network port itself, like a serial number. It looks like <code>aa:c1:ab:03:57:7d</code>.',['IP addresses can change when you move networks.','MAC addresses normally stay with the hardware.','<b>ARP</b> asks "who has this IP?" and learns the MAC.'],'MAC is 48 bits. IPv4 is 32 bits. IPv6 is 128 bits.'],
+['Default gateway','When a house sends mail off its street, it hands it to the router. That router address is the default gateway.',['Same street? Send it directly.','Different street? Send it to the gateway.','No gateway set? You can only reach your own street.'],'Reaches local devices but not the internet? Suspect the gateway.'],
+['Special addresses','Some addresses have set jobs.',['<b>Private</b>: <code>10.x.x.x</code>, <code>172.16</code> to <code>172.31</code>, and <code>192.168.x.x</code>','<b>Loopback</b>: <code>127.0.0.1</code> means "me"','<b>APIPA</b>: <code>169.254.x.x</code> means the device asked for an address and nobody answered'],'169.254 on a computer points to a DHCP problem.']],
+q:[['Which address is on the same /24 network as 10.0.1.10?','10.0.1.55','10.0.2.10','10.1.1.10','11.0.1.10','With /24 the first three numbers must match.'],
+['A laptop shows 169.254.8.20. What most likely happened?','It could not reach a DHCP server','It has a public address','Its DNS server is slow','It joined a VLAN trunk','169.254 is APIPA, the address a device gives itself when DHCP does not answer.'],
+['What does the default gateway do?','Sends traffic to other networks','Turns names into addresses','Assigns MAC addresses','Boosts Wi-Fi signal','It is the way off your street.'],
+['Which one is a private address?','172.20.5.9','8.8.8.8','172.40.5.9','193.168.1.5','Private 172 addresses run from 172.16 to 172.31.'],
+['What does ARP find?','The MAC address for a known IP','The IP address for a website name','The fastest route','The open ports on a host','ARP maps an IPv4 address to a MAC on the local network.'],
+['How long is an IPv6 address?','128 bits','32 bits','48 bits','64 bits','IPv4 is 32, MAC is 48, IPv6 is 128.']]},
+
+{id:'osi',n:'OSI tower',t:'Beginner',d:0,c:[
+['Seven floors','The OSI model splits networking into seven jobs. Think of a seven-floor building.',['Physical: cables, signals','Data link: MAC, switches','Network: IP, routers','Transport: TCP, UDP, ports','Session: opens and closes conversations','Presentation: format, encryption','Application: what programs use, like HTTP'],'Bottom to top: Please Do Not Throw Sausage Pizza Away.'],
+['Going down, coming up','Sending wraps the message at each floor. Receiving unwraps it. The wrapping is called <b>encapsulation</b>.',['Transport adds ports and makes a <b>segment</b>.','Network adds IP addresses and makes a <b>packet</b>.','Data link adds MAC addresses and makes a <b>frame</b>.','Physical sends <b>bits</b>.'],'Segment, packet, frame, bits: layers 4, 3, 2, 1.'],
+['TCP or UDP','Both live on layer 4.',['<b>TCP</b> is certified mail: it checks that everything arrived.','<b>UDP</b> is shouting across the street: fast, no receipt.','TCP starts with a handshake: SYN, SYN-ACK, ACK.'],'Web and email use TCP. Voice and live video usually prefer UDP.'],
+['Why it helps you fix things','Start at one floor and move.',['No link light? Layer 1.','Wrong VLAN? Layer 2.','Wrong IP or gateway? Layer 3.','Blocked port? Layer 4.'],'Exam questions often ask "at which layer is the problem?"']],
+q:[['A cable is unplugged. Which layer is that?','Layer 1, Physical','Layer 2, Data link','Layer 3, Network','Layer 7, Application','Cables and signals are Physical.'],
+['Routers mainly work at which layer?','Layer 3','Layer 1','Layer 2','Layer 5','Routers read IP addresses, which live at Network.'],
+['What is the layer 2 unit of data called?','Frame','Packet','Segment','Bit','Segment (4), packet (3), frame (2), bits (1).'],
+['Which protocol confirms that data arrived?','TCP','UDP','IP','ICMP','TCP uses acknowledgments and resends what is lost.'],
+['What is the correct TCP handshake?','SYN, SYN-ACK, ACK','ACK, SYN, FIN','SYN, ACK, SYN','HELLO, REPLY, DONE','The client says SYN, the server SYN-ACK, the client ACK.'],
+['Which layer do port numbers belong to?','Transport','Session','Network','Data link','TCP and UDP ports are layer 4.']]},
+
+{id:'port',n:'Port market',t:'Intermediate',d:0,c:[
+['Ports are apartment numbers','The IP address gets you to the building. The port gets you to the right door.',['Web pages answer at door 80 or 443.','Remote command lines answer at door 22.','IP plus port together is called a <b>socket</b>.'],'Ports 0 to 1023 are the well-known ports.'],
+['Secure and not secure','Many old protocols have a safer twin.',['Telnet 23 becomes <b>SSH 22</b>','HTTP 80 becomes <b>HTTPS 443</b>','LDAP 389 becomes <b>LDAPS 636</b>','FTP 20/21 becomes <b>SFTP 22</b>'],'If the question says "secure", pick the encrypted twin.'],
+['Everyday services','These come up a lot.',['DNS 53: names to addresses','DHCP 67/68: hands out addresses','NTP 123: sets the clock','SMTP 25, or 587 secured: sends mail','SMB 445: Windows file sharing','RDP 3389: Windows remote desktop'],'Use Port sprint to make these automatic.'],
+['Network care services','These help admins watch the network.',['SNMP 161, with traps to 162: device health','Syslog 514: log messages','TFTP 69: simple file copy, no login','SIP 5060/5061: starts voice calls'],'SNMP traps are sent by the device without being asked.']],
+q:[['Which port does HTTPS use?','443','80','22','3389','80 is plain HTTP; 443 is encrypted.'],
+['You need an encrypted command line on a switch. Which do you use?','SSH','Telnet','TFTP','SNMPv1','SSH on port 22 replaces Telnet on 23.'],
+['Which service uses port 53?','DNS','DHCP','NTP','SMB','DNS turns names into addresses on port 53.'],
+['A firewall blocks port 3389. What stops working?','Windows Remote Desktop','Web browsing','Sending email','Clock syncing','RDP uses 3389.'],
+['Which ports does DHCP use?','67 and 68','20 and 21','161 and 162','5060 and 5061','The server listens on 67 and the client on 68.'],
+['Which protocol keeps device clocks in sync?','NTP','LDAP','SIP','SMTP','NTP uses port 123. Matching clocks make logs useful.']]},
+
+{id:'sub',n:'Subnet works',t:'Intermediate',d:0,c:[
+['Cutting a street into blocks','Subnetting splits one big network into smaller ones, like cutting a street into blocks.',['A /24 has 256 addresses.','A /25 is half: 128.','A /26 is a quarter: 64.','Each step up in the slash number cuts the size in half.'],'Bigger slash number = smaller network.'],
+['Two addresses are taken','In each block, two addresses have jobs.',['The first is the <b>network address</b>, the block name.','The last is the <b>broadcast address</b>, which calls everyone.','The rest are usable. A /26 has 64 - 2 = <b>62</b>.'],'Usable hosts = block size minus 2.'],
+['Find the block in three moves','Try <code>192.168.1.77/26</code>.',['Block size: /26 is 64.','Count by 64: 0, 64, 128, 192. The address 77 falls between 64 and 128.','Network is <code>.64</code>. Broadcast is one before the next block: <code>.127</code>.'],'Write out the block sizes first: /25 128, /26 64, /27 32, /28 16, /29 8, /30 4.'],
+['Slash to mask','The last number of the mask is 256 minus the block size.',['/25: 256 - 128 = 128, so 255.255.255.<b>128</b>','/26: 255.255.255.<b>192</b>','/27: 255.255.255.<b>224</b>','/30: 255.255.255.<b>252</b>, common on router-to-router links'],'Using different sizes in one network is called VLSM.']],
+q:[['How many usable hosts are in a /26?','62','64','30','126','64 addresses minus network and broadcast.'],
+['What is the network address of 192.168.1.77/26?','192.168.1.64','192.168.1.0','192.168.1.77','192.168.1.128','Blocks of 64: 77 sits between 64 and 128.'],
+['Which mask matches /27?','255.255.255.224','255.255.255.192','255.255.255.240','255.255.255.0','Block size 32, and 256 - 32 = 224.'],
+['You need 25 hosts. What is the smallest subnet that fits?','/27','/28','/26','/29','/27 gives 30 usable. /28 gives only 14.'],
+['What is the broadcast address of 10.0.0.0/25?','10.0.0.127','10.0.0.255','10.0.0.128','10.0.0.126','The block is 0 to 127, and the last address is the broadcast.'],
+['Which subnet has the most addresses?','/22','/24','/26','/30','A smaller slash number means a bigger network.']]},
+
+{id:'sw',n:'Switch yard',t:'Intermediate',d:1,c:[
+['How a switch learns','A switch keeps a list of which MAC address is on which port.',['A frame arrives and the switch notes the <b>source</b> MAC and port.','Known destination? Send it out that one port.','Unknown destination? Send it out every other port. That is <b>flooding</b>.'],'The list is called the MAC address table.'],
+['VLANs: painted lanes','A VLAN splits one switch into separate networks without buying another switch.',['Ports in VLAN 10 cannot reach VLAN 20 directly.','A router or layer 3 switch must pass traffic between them.','An <b>access</b> port carries one VLAN. A <b>trunk</b> carries many.'],'Trunk tags use the standard 802.1Q.'],
+['Loops and spanning tree','Two switches with two cables between them can pass the same broadcast around forever.',['That is a <b>broadcast storm</b>.','<b>STP</b> blocks the extra path.','If the main path fails, STP opens the spare.'],'The switch with the lowest bridge ID becomes the root bridge.'],
+['Switch extras','More tools you should know.',['<b>Link aggregation</b> (802.3ad, LACP) joins several links into one.','<b>PoE</b> sends power over the network cable to phones, cameras and access points.','<b>Jumbo frames</b> raise the MTU above 1500, often to 9000.'],'PoE is 802.3af, PoE+ is 802.3at, and 802.3bt gives the most power.']],
+q:[['What does a switch use to decide where a frame goes?','Destination MAC address','Destination IP address','Port number','Domain name','Switches forward by MAC at layer 2.'],
+['What carries several VLANs over one link?','Trunk port','Access port','Console port','Loopback port','A trunk tags each frame with its VLAN.'],
+['Which standard tags VLAN traffic?','802.1Q','802.1X','802.11ac','802.3af','Q is VLAN tagging. X is login control.'],
+['What prevents switching loops?','STP','NAT','DNS','ARP','Spanning Tree Protocol blocks redundant paths.'],
+['Two PCs on one switch are in different VLANs. What do they need to talk?','A router or layer 3 switch','A longer cable','A second DNS server','A PoE injector','VLANs are separate networks, so traffic must be routed.'],
+['A camera has only a network cable and no power plug. What is it using?','PoE','STP','LACP','QoS','Power over Ethernet sends power on the data cable.']]},
+
+{id:'rt',n:'Router junction',t:'Advanced',d:1,c:[
+['How a router chooses','A router looks at its routing table and picks the best match.',['<b>Longest prefix</b> wins first: a /26 match beats a /24 match.','Then <b>administrative distance</b>: how trusted is the source?','Then <b>metric</b>: how good is the path?'],'Common distances: connected 0, static 1, EIGRP 90, OSPF 110, RIP 120.'],
+['Static and dynamic','Routes can be typed in or learned.',['<b>Static</b>: you type it. Simple, but it does not adjust.','<b>OSPF</b>: link-state, used inside one organization.','<b>EIGRP</b>: used inside, mainly on Cisco gear.','<b>BGP</b>: connects organizations and runs the internet.'],'Between ISPs or autonomous systems, the answer is BGP.'],
+['NAT and PAT','Private addresses are not routed on the internet, so the router swaps them for a public one.',['<b>NAT</b> swaps one address for another.','<b>PAT</b> lets many devices share one public address by using different ports.','Your home router uses PAT.'],'PAT is also called NAT overload.'],
+['A spare gateway','If your only gateway fails, everyone loses access. <b>FHRP</b> fixes that.',['Two routers share one <b>virtual IP</b>.','Computers use the virtual IP as the gateway.','If one router fails, the other takes over.'],'HSRP and VRRP are examples of FHRP.']],
+q:[['Which protocol routes between internet providers?','BGP','OSPF','RIP','STP','BGP connects autonomous systems.'],
+['Routes exist for 10.1.0.0/16 and 10.1.5.0/24. Which is used for 10.1.5.9?','10.1.5.0/24','10.1.0.0/16','Both, equally','Neither','The longest matching prefix wins.'],
+['What lets a whole house share one public IP?','PAT','VLAN','ARP','STP','PAT tracks each connection by port number.'],
+['Which has the lowest administrative distance?','Directly connected','Static route','OSPF','RIP','Connected is 0. Lower is more trusted.'],
+['What does FHRP protect against?','Loss of the default gateway','A full MAC table','A weak Wi-Fi password','A slow DNS server','A second router takes over the shared virtual IP.'],
+['Which is a link-state protocol used inside one organization?','OSPF','BGP','NAT','DHCP','OSPF is a link-state interior protocol.']]},
+
+{id:'cab',n:'Cable and Wi-Fi yard',t:'Advanced',d:1,c:[
+['Copper','Twisted pair normally runs up to 100 meters.',['Cat 5e: 1 Gbps at 100 m','Cat 6: 10 Gbps up to about 55 m','Cat 6a: 10 Gbps at 100 m','Plenum-rated jackets go in air-handling spaces.'],'Past 100 m of copper, think fiber or an extra switch.'],
+['Fiber','Light instead of electricity.',['<b>Single-mode</b>: one path of light, long distance.','<b>Multimode</b>: many paths, shorter distance, common inside data centers.','<b>LC</b> is small, <b>SC</b> is square and larger, <b>MPO</b> holds many fibers.'],'Fiber ignores electromagnetic interference (EMI).'],
+['Wi-Fi bands','Three bands, one trade-off.',['<b>2.4 GHz</b>: reaches farther, slower, crowded.','<b>5 GHz</b>: faster, shorter reach.','<b>6 GHz</b>: newest and cleanest, shortest reach.','On 2.4 GHz in the US use channels <b>1, 6 and 11</b>, which do not overlap.'],'Neighbors on the same channel cause co-channel interference.'],
+['Wi-Fi security','Lock the air too.',['<b>WPA3</b> is the strongest choice.','<b>Personal</b> mode uses a shared password.','<b>Enterprise</b> mode gives each user a login through 802.1X and RADIUS.'],'WEP and the original WPA are outdated. Do not pick them.']],
+q:[['Which 2.4 GHz channels do not overlap in the US?','1, 6, 11','1, 2, 3','2, 5, 8','36, 40, 44','1, 6 and 11 are far enough apart.'],
+['You need 10 Gbps over 90 meters of copper. Which cable?','Cat 6a','Cat 5e','Cat 6','Cat 3','Cat 6 only holds 10 Gbps to about 55 m.'],
+['Which fiber is best for a 10 km run?','Single-mode','Multimode','Plenum Cat 6','Coax RG-6','Single-mode is built for distance.'],
+['A cable runs through an air-handling space. What must it be?','Plenum rated','Crossover wired','Shielded only','Multimode','Plenum jackets make less smoke and toxic gas in a fire.'],
+['Which band reaches farthest?','2.4 GHz','5 GHz','6 GHz','60 GHz','Lower frequencies travel farther and pass walls better.'],
+['A company wants each worker to use their own Wi-Fi login. Which mode?','WPA3 Enterprise','WPA3 Personal','WEP','Open with a hidden name','Enterprise uses 802.1X to check each user.']]},
+
+{id:'ops',n:'City hall',t:'Advanced',d:2,c:[
+['DHCP hands out addresses','A new device asks for an address in four steps.',['<b>Discover</b>: anyone giving out addresses?','<b>Offer</b>: you can have this one.','<b>Request</b>: yes please.','<b>Acknowledge</b>: it is yours for now.'],'Remember DORA. On a different subnet, a DHCP relay passes the request along.'],
+['DNS is the phone book','DNS turns names into addresses with different record types.',['<b>A</b>: name to IPv4','<b>AAAA</b>: name to IPv6','<b>CNAME</b>: nickname for another name','<b>MX</b>: mail server','<b>PTR</b>: address back to name','<b>TXT</b>: notes, often for mail security'],'AAAA has four As because IPv6 is four times as long as IPv4.'],
+['Watching the network','You cannot fix what you cannot see.',['<b>SNMP</b> reads device health. Version 3 adds encryption.','<b>Syslog</b> gathers log messages.','<b>Flow data</b> shows who talks to whom.','A <b>baseline</b> is what normal looks like.'],'Compare against the baseline before calling something slow.'],
+['Planning for bad days','Know these four numbers.',['<b>RPO</b>: how much data can we lose?','<b>RTO</b>: how fast must we be back?','<b>MTTR</b>: average time to repair','<b>MTBF</b>: average time between failures','A <b>hot</b> site is ready now, <b>warm</b> is partly ready, <b>cold</b> is an empty space.'],'RPO is about data. RTO is about time to recover.']],
+q:[['What is the correct DHCP order?','Discover, Offer, Request, Acknowledge','Request, Offer, Discover, Accept','Offer, Discover, Acknowledge, Request','Discover, Request, Offer, Acknowledge','DORA.'],
+['Which DNS record points to a mail server?','MX','PTR','CNAME','AAAA','MX means mail exchange.'],
+['Which SNMP version encrypts its traffic?','v3','v1','v2c','All of them','Only v3 adds encryption and real logins.'],
+['A company can lose at most one hour of data. Which number is that?','RPO','RTO','MTBF','MTTR','Recovery point objective measures data loss.'],
+['Which recovery site is ready to take over almost at once?','Hot site','Warm site','Cold site','Branch site','Hot sites are running with current data.'],
+['What tells you whether today\'s traffic is unusual?','A baseline','A CNAME record','A subnet mask','A patch cable','A baseline records what normal looks like.'],
+['Which record maps a name to an IPv6 address?','AAAA','A','MX','TXT','A is IPv4, AAAA is IPv6.']]},
+
+{id:'sec',n:'Guard post',t:'Expert',d:3,c:[
+['CIA','Security protects three things.',['<b>Confidentiality</b>: only the right people see it.','<b>Integrity</b>: nobody changed it.','<b>Availability</b>: it works when needed.'],'An outage attack hits availability.'],
+['Who gets in','Check the person, then limit them.',['<b>Authentication</b>: who are you?','<b>Authorization</b>: what may you do?','<b>Accounting</b>: what did you do?','<b>802.1X</b> checks a device before the switch port opens.','<b>Least privilege</b>: give only what is needed.'],'RADIUS is common for network access; TACACS+ for managing network devices.'],
+['Common attacks','Know the name and the clue.',['<b>On-path</b>: someone sits in the middle.','<b>ARP poisoning</b>: fake ARP answers.','<b>Evil twin</b>: fake Wi-Fi with a familiar name.','<b>VLAN hopping</b>: jumping into another VLAN.','<b>MAC flooding</b>: filling the switch table.','<b>DDoS</b>: many machines overwhelm one.'],'Match the clue in the question to the name.'],
+['Walls and zones','Keep public things away from private things.',['A <b>firewall</b> or <b>ACL</b> allows or denies traffic by rule.','Rules are read top to bottom. First match wins.','Most lists end with an unwritten "deny everything else".','A <b>screened subnet</b> (DMZ) holds public servers.'],'Turn off unused ports and change default passwords. That is device hardening.']],
+q:[['A fake Wi-Fi network copies your cafe\'s name. What is this?','Evil twin','VLAN hopping','MAC flooding','DNS relay','An evil twin imitates a real access point.'],
+['Where should a public web server sit?','Screened subnet','Management VLAN','User LAN','Guest Wi-Fi','A screened subnet keeps it apart from the internal network.'],
+['Which standard checks a device before letting it on a switch port?','802.1X','802.1Q','802.3at','802.11n','802.1X is port-based access control.'],
+['An ACL has no rule matching a packet. What usually happens?','It is denied','It is allowed','It is logged and allowed','It is sent to DNS','The implicit deny at the end drops it.'],
+['Thousands of machines flood a site until it stops. What part of CIA is hit?','Availability','Integrity','Confidentiality','Accounting','The site cannot be used, so availability is lost.'],
+['Fake replies link an attacker\'s MAC to the gateway\'s IP. What is this?','ARP poisoning','Evil twin','Phishing','Tailgating','The attacker poisons the ARP table to get in the middle.']]},
+
+{id:'fix',n:'Repair garage',t:'Expert',d:4,c:[
+['The seven steps','CompTIA expects this order.',['Identify the problem.','Establish a theory of probable cause.','Test the theory.','Plan the fix and note its effects.','Implement it, or escalate.','Verify everything works, and prevent a repeat.','Document what you found and did.'],'Always finish with documentation.'],
+['Command tools','Each command answers one question.',['<code>ping</code>: can I reach it?','<code>traceroute</code> / <code>tracert</code>: where does it stop?','<code>nslookup</code> / <code>dig</code>: does the name work?','<code>ip</code> / <code>ipconfig</code>: what is my address?','<code>arp</code>: which MAC has this IP?','<code>netstat</code>: what connections are open?','<code>tcpdump</code>: show me the packets.'],'Works by IP but not by name? It is DNS.'],
+['Cable tools','For layer 1.',['<b>Cable tester</b>: are all the wires right?','<b>Toner and probe</b>: which cable is this?','<b>Visual fault locator</b>: where is the fiber broken?','<b>Loopback plug</b>: does this port work?','<b>Wi-Fi analyzer</b>: signal and channels.'],'To find one cable in a bundle, use a toner probe.'],
+['Read the symptoms','Clues that point to causes.',['No link light: cable, port or transceiver.','CRC errors rising: bad cable or interference.','Slow with collisions: duplex mismatch.','169.254 address: DHCP.','Two devices, one IP: duplicate address.'],'Check the simple things first.']],
+q:[['What is the first troubleshooting step?','Identify the problem','Test a theory','Implement the fix','Document findings','Ask questions and gather symptoms first.'],
+['What is the last step?','Document findings','Verify it works','Escalate','Make a plan','Verify, then write it down.'],
+['You can ping 142.250.1.1 but not a website name. What is wrong?','DNS','The cable','The default gateway','The switch port','The path works. Only the name lookup fails.'],
+['Which tool shows where along the path traffic stops?','traceroute','nslookup','arp','ipconfig','It lists each router on the way.'],
+['You must find one cable in a big bundle. Which tool?','Toner and probe','Wi-Fi analyzer','Visual fault locator','Loopback plug','The toner sends a signal and the probe hears it.'],
+['CRC errors keep climbing on a port. What is the likely cause?','Bad cable or interference','Wrong DNS server','Expired DHCP lease','Missing route','CRC errors mean frames are arriving damaged.'],
+['You have a theory. What comes next?','Test the theory','Implement the fix','Document findings','Identify the problem','Prove it before you change anything.'],
+['A link is slow with late collisions. What do you suspect?','Duplex mismatch','Wrong gateway','Evil twin','Full DHCP scope','One side is full duplex and the other is half.']]}
+];
+const DOM=['Networking concepts','Implementation','Operations','Security','Troubleshooting'];
+const P=[['FTP','20/21','File transfer, not encrypted'],['SSH','22','Encrypted command line; SFTP uses it too'],['Telnet','23','Old command line, not encrypted'],['SMTP','25','Sends mail'],['DNS','53','Names to addresses'],['DHCP','67/68','Hands out addresses'],['TFTP','69','Simple file copy, no login'],['HTTP','80','Web, not encrypted'],['NTP','123','Clock sync'],['SNMP','161/162','Device health'],['LDAP','389','Directory lookups'],['HTTPS','443','Encrypted web'],['SMB','445','Windows file sharing'],['Syslog','514','Log messages'],['SMTPS','587','Secured mail sending'],['LDAPS','636','Encrypted directory'],['SQL Server','1433','Microsoft database'],['RDP','3389','Windows remote desktop'],['SIP','5060/5061','Starts voice calls']];
+const $=i=>document.getElementById(i),R=n=>Math.floor(Math.random()*n),mix=a=>{a=[...a];for(let i=a.length;i>1;){const j=R(i--);[a[i],a[j]]=[a[j],a[i]]}return a};
+const num=x=>Number.isFinite(+x)?Math.max(0,+x):0,obj=x=>x&&typeof x=='object'?x:{};
+const main=$('main');let v='town';
+
+// ---------- saved progress
+const blank=()=>({g:0,t:0,xp:0,done:{},fix:{},miss:[],port:0,exam:0});
+const clean=o=>{o=obj(o);const r=blank();for(const k of['g','t','xp','port','exam'])r[k]=num(o[k]);for(const l of L)if(num(obj(o.done)[l.id]))r.done[l.id]=Math.min(3,num(o.done[l.id]));for(let i=0;i<5;i++)if(obj(o.fix)[i])r.fix[i]=1;r.miss=(Array.isArray(o.miss)?o.miss:[]).filter(k=>typeof k=='string'&&qOf(k));return r};
+const qOf=k=>{const[a,b]=k.split('-'),l=L.find(x=>x.id==a);return l&&l.q[b]};
+let S=blank(),doc=null,busy=false,dirty=false;
+try{S=clean(JSON.parse(localStorage.getItem('packet-town')))}catch{}
+async function push(){if(!doc)return;if(busy){dirty=true;return}busy=true;try{await doc.set(JSON.parse(JSON.stringify(S)));$('sync').textContent='Progress saved to your account.'}catch{$('sync').textContent='Could not save online just now. Progress is kept in this browser.'}busy=false;if(dirty){dirty=false;push()}}
+function save(){S.t=Date.now();try{localStorage.setItem('packet-town',JSON.stringify(S))}catch{}head();push()}
+async function link(){try{const[db,user]=await Promise.all([window.claude?.use?.('db'),window.claude?.use?.('user')]);const id=user&&await user.id();if(!db||!id){$('sync').textContent='Progress is kept in this browser only.';return}
+const d=db.doc('data/users/'+id+'/progress');d.onSnapshot(s=>{if(s.metadata?.fromCache)return;if(s.exists){const c=clean(s.data());if(c.g>S.g)S=c;else if(c.g==S.g){const o=S;if(c.t>o.t)o.miss=c.miss;for(const k in c.done)o.done[k]=Math.max(o.done[k]||0,c.done[k]);Object.assign(o.fix,c.fix);for(const k of['xp','port','exam'])o[k]=Math.max(o[k],c[k])}try{localStorage.setItem('packet-town',JSON.stringify(S))}catch{}}
+const first=!doc;doc=d;head();if(first){if(S.t)push();else $('sync').textContent='Progress saves to your account.'}},()=>{$('sync').textContent='Progress is kept in this browser only.'})}catch{$('sync').textContent='Progress is kept in this browser only.'}}
+
+// ---------- town
+const H=[62,74,128,82,96,78,104,90,112,86,94],C=['#4a1f57','#00807a','#7a2f5e','#c24a3a','#4a1f57','#00807a','#7a2f5e','#c24a3a','#4a1f57','#7a2f5e','#00807a'];
+const next=()=>{const i=L.findIndex(l=>!S.done[l.id]);return i<0?L.length-1:i};
+function house(i){const h=H[i],y=150-h,lit=S.done[L[i].id],w=lit?'#ffe3a8':'#ffffff38';let s=i%3==0?`<path d="M6 ${y}L46 ${y-24}L86 ${y}z" fill="#2b1233"/>`:i%3==1?`<path d="M8 ${y}h76v-8H8z" fill="#2b1233"/>`:`<path d="M46 ${y-22}v22M36 ${y-15}h20" stroke="#2b1233" stroke-width="3"/><path d="M8 ${y}h76v-5H8z" fill="#2b1233"/>`;
+s+=`<path d="M12 ${y}h68v${h}H12z" fill="${C[i]}"/><path d="M62 ${y}h18v${h}H62z" fill="#0003"/>`;for(let r=y+10;r<118;r+=20)for(const x of[20,41,62])s+=`<rect x="${x}" y="${r}" width="11" height="12" rx="2" fill="${w}"/>`;
+s+=`<path d="M38 150v-22a8 8 0 0 1 16 0v22z" fill="#2b1233"/>`;if(i==next())s+=`<g id="bob"><rect x="56" y="122" width="32" height="22" rx="4" fill="#fff"/><path d="M57 124l15 11 15-11" fill="none" stroke="#ff7f61" stroke-width="2.5"/><circle cx="67" cy="137" r="1.8" fill="#2b1233"/><circle cx="77" cy="137" r="1.8" fill="#2b1233"/><path d="M64 144v5M80 144v5" stroke="#2b1233" stroke-width="2.5"/></g>`;
+return`<svg viewBox="0 0 92 150" height="150" aria-hidden="true">${s}</svg>`}
+function head(){const n=Object.keys(S.done).length;$('stat').textContent=`${S.xp} points, ${n} of ${L.length} buildings lit`;$('street').innerHTML=L.map((l,i)=>`<button data-l="${i}" aria-label="Level ${i+1}, ${l.n}, ${l.t}, ${S.done[l.id]||0} of 3 stars">${house(i)}<span>${l.n}<b>${'★'.repeat(S.done[l.id]||0)+'☆'.repeat(3-(S.done[l.id]||0))}</b></span></button>`).join('');
+$('tabs').innerHTML=[['town','Lessons'],['sub','Subnet gym'],['port','Port sprint'],['fix','Fix-it lab'],['exam','Practice exam'],['miss',`Review misses (${S.miss.length})`]].map(([k,t])=>`<button data-v="${k}" aria-current="${v==k}">${t}</button>`).join('')}
+function show(k){v=k;head();({town:home,sub:gym,port:sprint,fix:lab,exam:examHome,miss:review})[k]()}
+function home(){const i=next(),l=L[i];main.innerHTML=`<div class="card"><p class="tag">${l.t}, level ${i+1} of ${L.length}</p><h2>${Object.keys(S.done).length?'Next stop':'Start here'}: ${l.n}</h2><p>Four short ideas, then a quick quiz. Wrong answers cost nothing and come back later in Review misses. You can open any building on the street in any order.</p><button class="go" data-l="${i}">${S.done[l.id]?'Play again':'Go inside'}</button></div>`}
+const dots=(n,a)=>`<div class="dots" aria-label="Step ${a+1} of ${n}">${Array.from({length:n},(_,i)=>`<i class="${i<=a?'on':''}"></i>`).join('')}</div>`;
+let cur=0,st=0;
+function lesson(i,s){v='town';head();cur=i;st=s;const l=L[i],c=l.c[s];main.innerHTML=`<div class="card">${dots(4,s)}<p class="tag">${l.t}: ${l.n}</p><h2>${c[0]}</h2><p>${c[1]}</p><ol>${c[2].map(x=>`<li>${x}</li>`).join('')}</ol><p class="exam"><b>For the exam:</b> ${c[3]}</p><div class="row">${s?'<button id="bk">Back</button>':''}<button class="go" id="nx">${s<3?'Next idea':'Start the quiz'}</button></div></div>`;
+$('nx').onclick=()=>s<3?lesson(i,s+1):levelQuiz(i);if(s)$('bk').onclick=()=>lesson(i,s-1);main.scrollIntoView({block:'nearest'})}
+
+// ---------- quiz engine: items [{k,q}], done(right,log)
+function quiz(items,title,fin,late){let n=0,ok=0;const log=[];(function ask(){if(n>=items.length)return fin(ok,log);const{k,q}=items[n];main.innerHTML=`<div class="card">${dots(items.length,n)}<p class="tag">${title}, question ${n+1} of ${items.length}</p><p class="q">${q[0]}</p><div class="opts">${mix([1,2,3,4]).map(j=>`<button data-j="${j}">${q[j]}</button>`).join('')}</div><div id="why" aria-live="polite"></div></div>`;
+main.querySelectorAll('[data-j]').forEach(b=>b.onclick=()=>{const r=b.dataset.j=='1';if(r)ok++;log.push({k,q,r,a:q[b.dataset.j]});S.miss=S.miss.filter(x=>x!=k);if(!r)S.miss.push(k);else S.xp+=10;save();n++;if(late)return ask();
+main.querySelectorAll('[data-j]').forEach(x=>{x.disabled=true;if(x.dataset.j=='1')x.className='y';else if(x==b)x.className='n'});$('why').innerHTML=`<p class="why ${r?'y':'n'}"><b>${r?'Correct.':'Not quite. The answer is '+q[1]+'.'}</b> ${q[5]}</p><button class="go" id="nx">${n<items.length?'Next question':'See my result'}</button>`;$('nx').onclick=ask;$('nx').focus()})})()}
+function levelQuiz(i){const l=L[i];quiz(mix(l.q.map((q,j)=>({k:l.id+'-'+j,q}))),l.n,ok=>{const p=ok/l.q.length,s=p==1?3:p>=.8?2:p>=.5?1:0;S.done[l.id]=Math.max(S.done[l.id]||0,s);if(!S.done[l.id])delete S.done[l.id];save();main.innerHTML=`<div class="card"><p class="tag">${l.n}</p><h2>${ok} of ${l.q.length} right</h2><p>${s==3?'Perfect. The whole building is lit.':s?'The lights are on. Get them all right for three stars.':'Get at least half right to light this building. Read the ideas once more, then try again.'}</p><div class="row">${s&&i<L.length-1?`<button class="go" data-l="${i+1}">Next: ${L[i+1].n}</button>`:''}<button data-l="${i}">Read it again</button><button id="ag">Retry the quiz</button></div></div>`;$('ag').onclick=()=>levelQuiz(i)})}
+function review(){if(!S.miss.length){main.innerHTML='<div class="card"><h2>Nothing to review</h2><p>Questions you miss in lessons and practice exams wait here until you get them right.</p></div>';return}quiz(mix(S.miss).slice(0,10).map(k=>({k,q:qOf(k)})),'Review',ok=>{main.innerHTML=`<div class="card"><h2>${ok} cleared</h2><p>${S.miss.length} left to review.</p>${S.miss.length?'<button class="go" id="ag">Keep going</button>':''}</div>`;if($('ag'))$('ag').onclick=review})}
+
+// ---------- subnet gym
+let lv=0;
+function gym(){let q,opts,a,why,bar='';const p=25+R(6),z=2**(32-p),h=R(256),ip=`192.168.${1+R(9)}.`,net=h-h%z,uniq=(r,f)=>{const s=new Set([r]);for(const x of f)if(s.size<4)s.add(x);return mix([...s])};
+const fam=n=>`${ip}${n}`;
+if(lv==0){const t=1+R(9),same=R(2),u=same?t:t%9+1,x=1+R(120),y=130+R(120);q=`Is 10.0.${u}.${y} on the same street as 10.0.${t}.${x}/24?`;a=same?'Same street, go direct':'Different street, use the router';opts=['Same street, go direct','Different street, use the router'];why=`/24 means the first three numbers are the street. 10.0.${t} and 10.0.${u} ${same?'match':'do not match'}.`}
+else if(lv==1){if(R(2)){q=`How many usable hosts are in a /${p}?`;a=String(z-2);opts=uniq(a,[z,z*2-2,z/2-2>0?z/2-2:z+2,z-1].map(String));why=`A /${p} has ${z} addresses. Take away the network and broadcast: ${z} - 2 = ${z-2}.`}
+else{q=`Which mask matches /${p}?`;a='255.255.255.'+(256-z);opts=uniq(a,mix([128,192,224,240,248,252]).map(x=>'255.255.255.'+x));why=`A /${p} block is ${z} addresses, and 256 - ${z} = ${256-z}.`}}
+else{const k=R(3);if(k<2){const br=k;a=fam(br?net+z-1:net);q=`What is the ${br?'broadcast':'network'} address of ${fam(h)}/${p}?`;const o=[net,net+z-1,net+z,net-z,net+1,net+z-2,0,255,128].filter(x=>x>=0&&x<256).map(fam);opts=uniq(a,o);why=`Block size is ${z}. Counting by ${z}, ${h} falls in the block that starts at ${net}${net+z<256?' and before '+(net+z):''}. Network ${net}, broadcast ${net+z-1}.`;bar=`<div class="bar" aria-hidden="true">${Array.from({length:Math.min(64,256/z)},(_,i)=>`<i class="${i==net/z?'on':''}"></i>`).join('')}</div><p>The street cut into ${256/z} blocks. Yours is the colored one.</p>`}
+else{const n=z/2-1+R(z/2)||2,need=Math.min(z-2,Math.max(1,n));q=`What is the smallest subnet that fits ${need} hosts?`;let b=30;while(2**(32-b)-2<need)b--;a='/'+b;opts=uniq(a,[b+1,b-1,b-2,b+2,b-3].filter(x=>x>=22&&x<=30).map(x=>'/'+x));why=`/${b} gives ${2**(32-b)-2} usable addresses.${b<30?` /${b+1} gives only ${2**(31-b)-2}.`:''}`}}
+main.innerHTML=`<div class="card"><h2>Subnet gym</h2><div class="row pick" style="margin:14px 0 20px">${['Beginner','Intermediate','Exam level'].map((t,i)=>`<button data-g="${i}" aria-pressed="${i==lv}">${t}</button>`).join('')}</div><p class="q">${q}</p><div class="opts">${opts.map(o=>`<button data-o="${o}">${o}</button>`).join('')}</div><div id="why" aria-live="polite"></div>${lv?'<details><summary>Show block sizes</summary><p>/25 is 128, /26 is 64, /27 is 32, /28 is 16, /29 is 8, /30 is 4</p></details>':''}</div>`;
+main.querySelectorAll('[data-g]').forEach(b=>b.onclick=()=>{lv=+b.dataset.g;gym()});
+main.querySelectorAll('[data-o]').forEach(b=>b.onclick=()=>{const r=b.dataset.o==a;main.querySelectorAll('[data-o]').forEach(x=>{x.disabled=true;if(x.dataset.o==a)x.className='y';else if(x==b)x.className='n'});if(r){S.xp+=5+lv*5;save()}$('why').innerHTML=`<p class="why ${r?'y':'n'}"><b>${r?'Correct.':'Not quite.'}</b> ${why}</p>${bar}<button class="go" id="nx">Another one</button>`;$('nx').onclick=gym;$('nx').focus()})}
+
+// ---------- port sprint
+let run=0;
+function sprint(){const p=P[R(P.length)],rev=R(2),f=rev?0:1,ops=mix([p,...mix(P.filter(x=>x!=p)).slice(0,3)]);main.innerHTML=`<div class="card"><h2>Port sprint</h2><p class="tag">Streak ${run}, best ${S.port}</p><p class="q">${rev?`Which service uses port ${p[1]}?`:`Which port does ${p[0]} use?`}</p><div class="opts">${ops.map(o=>`<button data-o="${o[f]}">${o[f]}</button>`).join('')}</div><div id="why" aria-live="polite"></div></div>`;
+main.querySelectorAll('[data-o]').forEach(b=>b.onclick=()=>{const r=b.dataset.o==p[f];main.querySelectorAll('[data-o]').forEach(x=>{x.disabled=true;if(x.dataset.o==p[f])x.className='y';else if(x==b)x.className='n'});if(r){run++;S.xp+=5;S.port=Math.max(S.port,run);save()}else run=0;$('why').innerHTML=`<p class="why ${r?'y':'n'}"><b>${p[0]} is port ${p[1]}.</b> ${p[2]}.</p><button class="go" id="nx">Next port</button>`;$('nx').onclick=sprint;$('nx').focus()})}
+
+// ---------- fix-it lab
+const F=[
+{n:'Look around',g:'10.0.1.1',s:'Nothing is broken here. Find your address, find your gateway, then ping the gateway.',i:{up:1,ips:['10.0.1.10'],gw:'10.0.1.1',dns:'10.0.1.53'},h:['Type ip addr. Your address is on the inet line under eth1.','Type ip route. The address after "default via" is your gateway.','Type ping 10.0.1.1']},
+{n:'The dead port',g:'10.0.1.1',s:'host1 cannot reach anything. Get a reply from the gateway, 10.0.1.1.',i:{up:0,ips:['10.0.1.10'],gw:'',dns:'10.0.1.53'},h:['Type ip addr and read the state on the eth1 line.','The port is DOWN, like a switch turned off.','Type ip link set eth1 up, then ping again.']},
+{n:'Stuck on the street',g:'10.0.2.10',s:'host1 reaches its own street but not the server at 10.0.2.10. The router is 10.0.1.1.',i:{up:1,ips:['10.0.1.10'],gw:'',dns:'10.0.1.53'},h:['Ping 10.0.1.1, then ping 10.0.2.10. What is different?','Type ip route. Is there a default line?','Type ip route add default via 10.0.1.1']},
+{n:'Wrong house number',g:'10.0.1.1',s:'Someone mistyped the address. host1 should be 10.0.1.10/24. Reach the gateway, 10.0.1.1.',i:{up:1,ips:['10.0.11.10'],gw:'',dns:'10.0.1.53'},h:['Type ip addr. Compare the address with 10.0.1.10.','Remove the wrong one: ip addr del 10.0.11.10/24 dev eth1','Add the right one: ip addr add 10.0.1.10/24 dev eth1']},
+{n:'The lost phone book',g:'web.lab',s:'The server answers at 10.0.2.10 but not by its name, web.lab. The DNS server should be 10.0.1.53.',i:{up:1,ips:['10.0.1.10'],gw:'10.0.1.1',dns:'10.0.1.35'},h:['Ping 10.0.2.10, then ping web.lab. IP works, name fails: that is DNS.','Type cat /etc/resolv.conf to see which DNS server is set.','Type echo nameserver 10.0.1.53 > /etc/resolv.conf']}];
+let fi=0,N,hn,hist=[],hp=0;
+const s3=x=>x.split('.').slice(0,3).join('.'),okIP=x=>/^\d{1,3}(\.\d{1,3}){3}$/.test(x)&&x.split('.').every(y=>+y<256);
+function reach(t){if(t=='127.0.0.1')return 1;if(N.ips.includes(t))return 1;if(!N.up)return -1;if(N.ips.some(a=>s3(a)==s3(t)))return ['10.0.1.1','10.0.1.20','10.0.1.53'].includes(t)?1:0;if(!N.gw)return -1;return N.gw=='10.0.1.1'&&N.ips.some(a=>s3(a)=='10.0.1')&&['10.0.2.1','10.0.2.10'].includes(t)?1:0}
+const look=n=>n=='web.lab'&&N.dns=='10.0.1.53'&&reach(N.dns)==1?'10.0.2.10':'';
+function exec(c){let m;c=c.trim().replace(/\s+/g,' ');
+if(!c)return'';if(c=='help')return'Commands you can use:\n  ip addr\n  ip route\n  ping ADDRESS\n  nslookup NAME\n  cat /etc/resolv.conf\n  ip link set eth1 up\n  ip addr add ADDRESS/24 dev eth1\n  ip addr del ADDRESS/24 dev eth1\n  ip route add default via ADDRESS\n  ip route del default\n  echo nameserver ADDRESS > /etc/resolv.conf\n  clear';
+if(/^ip (a|addr|address)( show)?$/.test(c))return`1: lo: <LOOPBACK,UP> state UP\n    inet 127.0.0.1/8 scope host lo\n2: eth1: <BROADCAST,MULTICAST${N.up?',UP,LOWER_UP':''}> mtu 1500 state ${N.up?'UP':'DOWN'}\n    link/ether aa:c1:ab:03:57:7d${N.ips.map(a=>`\n    inet ${a}/24 scope global eth1`).join('')}`;
+if(/^ip (r|route)( show)?$/.test(c))return N.up?[...(N.gw?[`default via ${N.gw} dev eth1`]:[]),...N.ips.map(a=>`${s3(a)}.0/24 dev eth1 scope link src ${a}`)].join('\n')||'(no routes)':'(no routes)';
+if(m=c.match(/^ip link set (?:dev )?eth1 (up|down)$/)){N.up=+(m[1]=='up');if(!N.up)N.gw='';return''}
+if(m=c.match(/^ip addr(?:ess)? (add|del) (\S+?)(\/24)? dev eth1$/)){if(!okIP(m[2]))return'Error: that is not a valid address.';if(!m[3])return'Add /24 after the address, for example 10.0.1.10/24';const has=N.ips.includes(m[2]);if(m[1]=='add'){if(has)return'RTNETLINK answers: File exists';N.ips.push(m[2])}else{if(!has)return'RTNETLINK answers: Cannot assign requested address';N.ips=N.ips.filter(x=>x!=m[2]);if(N.gw&&!N.ips.some(a=>s3(a)==s3(N.gw)))N.gw=''}return''}
+if(m=c.match(/^ip route add default via (\S+?)( dev eth1)?$/)){if(!okIP(m[1]))return'Error: that is not a valid address.';if(N.gw)return'RTNETLINK answers: File exists';if(!N.up||!N.ips.some(a=>s3(a)==s3(m[1])))return'RTNETLINK answers: Network unreachable\n(The gateway must be on your own street.)';N.gw=m[1];return''}
+if(/^ip route del default/.test(c)){if(!N.gw)return'RTNETLINK answers: No such process';N.gw='';return''}
+if(c=='cat /etc/resolv.conf')return'nameserver '+N.dns;
+if(m=c.match(/^echo ["']?nameserver (\S+?)["']? ?> ?\/etc\/resolv\.conf$/)){if(!okIP(m[1]))return'Error: that is not a valid address.';N.dns=m[1];return''}
+if(m=c.match(/^nslookup (\S+)$/)){const a=look(m[1]);return a?`Server: ${N.dns}\nName: ${m[1]}\nAddress: ${a}`:`;; no answer for ${m[1]} from ${N.dns}`}
+if(m=c.match(/^ping (?:-c ?\d+ )?(\S+)$/)){const t=okIP(m[1])?m[1]:look(m[1]);if(!t)return`ping: bad address '${m[1]}'`;const r=reach(t);if(r<0)return`PING ${m[1]} (${t})\nping: sendto: Network unreachable`;if(r==1&&m[1]==F[fi].g)setTimeout(won);return`PING ${m[1]} (${t})\n`+(r?[0,1,2].map(i=>`64 bytes from ${t}: seq=${i} ttl=64 time=0.${1+R(8)} ms`).join('\n')+'\n3 packets transmitted, 3 received, 0% packet loss':'3 packets transmitted, 0 received, 100% packet loss')}
+return`${c.split(' ')[0]}: not something this practice terminal knows. Type help.`}
+function won(){if(!$('win'))return;if(!S.fix[fi]){S.fix[fi]=1;S.xp+=50;save()}$('win').innerHTML=`<p class="why y"><b>Solved.</b> ${F[fi].g} answered.</p>${fi<F.length-1?'<button class="go" id="nx">Next problem</button>':'<p>That was the last one. Try them again without hints.</p>'}`;if($('nx'))$('nx').onclick=()=>{fi++;lab()}}
+function lab(){const f=F[fi];N=JSON.parse(JSON.stringify(f.i));hn=0;main.innerHTML=`<div class="card"><h2>Fix-it lab</h2><p>A practice Linux terminal. It is only pretend, so you cannot break anything real.</p><div class="row pick">${F.map((x,i)=>`<button data-f="${i}" aria-pressed="${i==fi}">${x.n}${S.fix[i]?' ✓':''}</button>`).join('')}</div><h3 style="margin-top:22px">${f.n}</h3><p>${f.s}</p><div id="term"><div id="out" tabindex="0" aria-live="polite">You are inside host1. Type help to see the commands.\n</div><form id="fm"><label for="cmd">/ #</label><input id="cmd" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="Command"><button>Run</button></form></div><div id="win"></div><div class="row"><button id="hint">Give me a hint</button><button id="rst">Reset this problem</button></div><ol id="hints"></ol></div>`;
+main.querySelectorAll('[data-f]').forEach(b=>b.onclick=()=>{fi=+b.dataset.f;lab()});$('rst').onclick=lab;$('hint').onclick=()=>{if(hn<f.h.length){const li=document.createElement('li');li.textContent=f.h[hn++];$('hints').append(li)}if(hn>=f.h.length)$('hint').disabled=true,$('hint').textContent='No more hints'};
+$('fm').onsubmit=e=>{e.preventDefault();const c=$('cmd').value;$('cmd').value='';if(c.trim())hist.push(c);hp=hist.length;if(c.trim()=='clear'){$('out').textContent='';return}const o=exec(c);$('out').textContent+=`/ # ${c}\n${o?o+'\n':''}`;$('out').scrollTop=1e6};
+$('cmd').onkeydown=e=>{if(e.key=='ArrowUp'||e.key=='ArrowDown'){e.preventDefault();hp=Math.max(0,Math.min(hist.length,hp+(e.key=='ArrowUp'?-1:1)));$('cmd').value=hist[hp]||''}}}
+
+// ---------- practice exam
+function examHome(){main.innerHTML=`<div class="card"><h2>Practice exam</h2><p>20 questions, mixed the way the real exam weights its five areas. Answers show at the end. Best so far: ${S.exam}%.</p><p>The real exam has up to 90 questions in 90 minutes and includes hands-on tasks, so treat this as a warm-up, not a prediction.</p><button class="go" id="nx">Start</button></div>`;$('nx').onclick=()=>{const pool=DOM.map((_,d)=>mix(L.filter(l=>l.d==d).flatMap(l=>l.q.map((q,j)=>({k:l.id+'-'+j,q,d})))));const it=mix([5,4,4,3,4].flatMap((n,d)=>pool[d].slice(0,n))),dm=Object.fromEntries(it.map(x=>[x.k,x.d]));
+quiz(it,'Practice exam',(ok,log)=>{const pc=Math.round(ok/it.length*100);S.exam=Math.max(S.exam,pc);save();main.innerHTML=`<div class="card"><h2>${pc}%</h2><p>${ok} of ${it.length} right. ${pc>=85?'Strong. Try a full-length practice test next.':'Aim for 85% or better a few times in a row before you book.'}</p>${DOM.map((n,d)=>{const a=log.filter(x=>dm[x.k]==d),r=a.filter(x=>x.r).length;return`<p style="margin:14px 0 0">${n}: ${r} of ${a.length}</p><div class="bar" style="height:14px;gap:0;background:var(--line)" aria-hidden="true"><i class="on" style="flex:0 0 ${r/a.length*100}%"></i></div>`}).join('')}${log.some(x=>!x.r)?`<h3 style="margin-top:26px">What you missed</h3><ol>${log.filter(x=>!x.r).map(x=>`<li><b>${x.q[0]}</b><br>You chose ${x.a}. Answer: <b>${x.q[1]}</b>. ${x.q[5]}</li>`).join('')}</ol>`:''}<button class="go" id="ag">New exam</button></div>`;$('ag').onclick=examHome},true)}}
+
+document.addEventListener('click',e=>{const b=e.target.closest('[data-l],[data-v]');if(!b)return;if(b.dataset.v)show(b.dataset.v);else{lesson(+b.dataset.l,0);main.scrollIntoView({behavior:'smooth',block:'start'})}});
+$('reset').onclick=()=>{$('rs').innerHTML='<span>Erase all points and stars?</span><button id="ry">Yes, erase</button><button id="rn">Keep them</button>';const back=()=>{$('rs').innerHTML='';$('rs').append(rb)};$('rn').onclick=back;$('ry').onclick=()=>{const g=S.g+1;S=blank();S.g=g;run=0;save();show('town');back()}};
+const rb=$('reset');
+const start=d=>{d=obj(d);if(['sub','port','fix','exam','miss'].includes(d.v)){fi=Math.min(4,num(d.fi));lv=Math.min(2,num(d.lv));show(d.v)}else show('town');link()};
+window.claude?.hot?.snapshot?.(()=>({v,fi,lv}));
+if(window.claude?.hot?.ready)window.claude.hot.ready(start);else start({});
+}
+</script></body></html>
