@@ -40,7 +40,7 @@ h1{font-size:clamp(34px,6vw,50px)}
 #bob{animation:bob 1.4s ease-in-out infinite alternate}@keyframes bob{to{transform:translateY(-5px)}}
 </style>
 <header id="sky"><div id="sun"></div><div class="cloud"></div><div class="cloud"></div>
-<div class="w"><h1>Packet Town</h1><p>Learn Network+ one building at a time.</p><p id="stat"></p></div>
+<div class="w"><h1>Packet Town</h1><p>Learn Network+ one building at a time.</p><p id="stat"></p><p id="vid" hidden><a href="review.html" style="color:inherit;display:inline-block;padding:8px 0">Watch the 6-minute review video</a></p></div>
 <div id="street" class="scroll" aria-label="Levels"></div><div id="road"><svg id="car" viewBox="0 0 40 34" aria-hidden="true"><rect x="2" y="4" width="36" height="22" rx="4" fill="#fff"/><path d="M4 6l16 12L36 6" fill="none" stroke="#ff7f61" stroke-width="3"/><circle cx="11" cy="28" r="5" fill="#45d9cc"/><circle cx="29" cy="28" r="5" fill="#45d9cc"/></svg></div></header>
 
 <style>
@@ -437,6 +437,7 @@ quiz(it,'Practice exam',(ok,log)=>{const pc=Math.round(ok/it.length*100);S.exam=
 document.addEventListener('click',e=>{const b=e.target.closest('[data-l],[data-v]');if(!b)return;if(b.dataset.v)show(b.dataset.v);else{lesson(+b.dataset.l,0);main.scrollIntoView({behavior:'smooth',block:'start'})}});
 $('reset').onclick=()=>{$('rs').innerHTML='<span>Erase all points and stars?</span><button id="ry">Yes, erase</button><button id="rn">Keep them</button>';const back=()=>{$('rs').innerHTML='';$('rs').append(rb)};$('rn').onclick=back;$('ry').onclick=()=>{const g=S.g+1;S=blank();S.g=g;run=0;save();show('town');back()}};
 const rb=$('reset');
+if(!window.claude)$('vid').hidden=false;
 const start=d=>{d=obj(d);if(['sub','port','fix','exam','miss'].includes(d.v)){fi=Math.min(4,num(d.fi));lv=Math.min(2,num(d.lv));show(d.v)}else show('town');link()};
 window.claude?.hot?.snapshot?.(()=>({v,fi,lv}));
 if(window.claude?.hot?.ready)window.claude.hot.ready(start);else start({});

@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Packet Town review video</title>
+<meta name="claude:search" content="A video player for the six-minute narrated Packet Town review of CompTIA Network+ basics. Viewers slow it down or speed it up, jump back ten seconds, and tap any of the eleven buildings to go straight to its lessons. Sunset colors with a purple player. Also known as a Network+ study video or networking recap.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700&family=Nunito:wght@600;800&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffb48a,#3a1746);--ink:light-dark(#2b1233,#fdeee6);--card:light-dark(#fff6ef,#54285f);--line:light-dark(#e39a78,#83508f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:600 17px/1.5 Nunito,system-ui,sans-serif}
+main{max-width:1000px;margin:auto;padding:24px max(4vw,16px) 50px}
+h1,h2{font-family:"Baloo 2",Nunito,sans-serif;line-height:1.1;margin:0}h1{font-size:clamp(30px,5vw,42px)}h2{font-size:24px;margin:26px 0 10px}
+p{margin:6px 0 16px}a{color:inherit;display:inline-block;padding:8px 0}
+#box{position:relative;background:#2b1233;border-radius:18px;overflow:hidden;aspect-ratio:16/9}
+video{width:100%;height:100%;display:block}#load{position:absolute;inset:0;display:grid;place-items:center;color:#fff;text-align:center;padding:20px}
+button{font:800 16px/1.2 Nunito,system-ui,sans-serif;min-height:46px;padding:10px 16px;border-radius:14px;border:2px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+button:focus-visible{outline:3px solid #00a89d;outline-offset:2px}
+button[aria-pressed=true],button[aria-current=true]{background:#4a1f57;color:#fff;border-color:#ff7f61}
+.r{display:flex;flex-wrap:wrap;gap:10px}
+#ch{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px}#ch button{display:flex;justify-content:space-between;gap:10px;text-align:left}
+</style></head><body><main>
+<h1>Packet Town review</h1><p>All 11 buildings in about six minutes. Pick a speed that feels right.</p><p><a href="./">Play the Packet Town game</a></p>
+<div id="box"><video id="v" controls playsinline preload="auto"></video><div id="load" role="status">Loading the video…</div></div>
+<h2 id="sh">Speed: normal</h2><div class="r" id="sp"></div>
+<h2>Replay</h2><div class="r"><button id="b10">Back 10 seconds</button><button id="again">Replay this building</button></div>
+<h2>Jump to a building</h2><div id="ch"></div>
+</main><script>{
+const $=i=>document.getElementById(i),v=$('v'),SP=[[.5,'Half'],[.75,'Slow'],[.9,'A little slow'],[1,'Normal'],[1.25,'Fast'],[1.5,'Faster'],[2,'Double']];
+const C=[[6,'First street'],[35,'Address office'],[72,'OSI tower'],[105,'Port market'],[142,'Subnet works'],[180,'Switch yard'],[210,'Router junction'],[242,'Cable and Wi-Fi yard'],[275,'City hall'],[303,'Guard post'],[333,'Repair garage']];
+let rate=1;try{const r=+localStorage.getItem('pt-speed');if(SP.some(s=>s[0]==r))rate=r}catch{}
+$('sp').innerHTML=SP.map(([r,n])=>`<button data-r="${r}">${n} ${r}x</button>`).join('');
+$('ch').innerHTML=C.map(([t,n])=>`<button data-t="${t}"><span>${n}</span><span>${Math.floor(t/60)}:${String(t%60).padStart(2,'0')}</span></button>`).join('');
+const show=()=>{$('sh').textContent='Speed: '+((SP.find(s=>s[0]==v.playbackRate)||[0,v.playbackRate+'x'])[1]).toLowerCase();document.querySelectorAll('[data-r]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.r==v.playbackRate))};
+const set=r=>{rate=r;v.defaultPlaybackRate=v.playbackRate=r;try{localStorage.setItem('pt-speed',r)}catch{}show()};
+const at=()=>C.findLastIndex(c=>v.currentTime>=c[0]-.05),go=t=>{v.currentTime=t;v.play().catch(()=>{})};
+$('sp').onclick=e=>{const b=e.target.closest('[data-r]');if(b)set(+b.dataset.r)};
+$('ch').onclick=e=>{const b=e.target.closest('[data-t]');if(b){go(+b.dataset.t);$('box').scrollIntoView({block:'nearest'})}};
+$('b10').onclick=()=>go(Math.max(0,v.currentTime-10));$('again').onclick=()=>{const i=at();go(i<0?0:C[i][0])};
+v.onratechange=show;v.onloadedmetadata=()=>{$('load').hidden=true;$('load').style.display='none';set(rate)};
+v.ontimeupdate=()=>{const i=at();document.querySelectorAll('[data-t]').forEach((b,j)=>b.setAttribute('aria-current',i==j))};
+v.onerror=()=>{$('load').style.display='grid';$('load').textContent='The video could not load. Refresh the page to try again.'};
+set(rate);
+(async()=>{try{const r=await fetch('review.mp4');if(!r.ok)throw 0;const rd=r.body.getReader(),a=[];let n=0;for(;;){const{done,value}=await rd.read();if(done)break;a.push(value);n+=value.length;$('load').textContent=`Loading the video… ${(n/1e6).toFixed(0)} of 22 MB`}v.src=URL.createObjectURL(new Blob(a,{type:'video/mp4'}))}catch{v.src='review.mp4'}})();
+}</script></body></html>
